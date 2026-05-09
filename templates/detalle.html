@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ character.name }} | Rick and Morty Explorer{% endblock %}
+{% block content %}
+<article class="detail-layout">
+    <div class="detail-media">
+        <img src="{{ character.image }}" alt="{{ character.name }}" width="300" height="300">
+    </div>
+    <div class="detail-copy">
+        <p class="eyebrow">Detalle del personaje</p>
+        <h1>{{ character.name }}</h1>
+
+        <div class="detail-badges">
+            <span class="badge">{{ character.status }}</span>
+            <span class="badge">{{ character.species }}</span>
+            <span class="badge">{{ character.gender }}</span>
+        </div>
+
+        <div class="detail-grid">
+            <div><strong>ID</strong><span>{{ character.id }}</span></div>
+            <div><strong>Tipo</strong><span>{{ character.type_display }}</span></div>
+            <div><strong>Origen</strong><span>{{ character.origin_name }}</span></div>
+            <div><strong>Ubicación</strong><span>{{ character.location_name }}</span></div>
+            <div><strong>Episodios</strong><span>{{ character.episode_count }}</span></div>
+            <div><strong>Creado</strong><span>{{ character.created }}</span></div>
+        </div>
+
+        <div class="detail-actions">
+            <a class="btn btn-primary" href="{{ url_for('personajes') }}">Volver al listado</a>
+            <a class="btn btn-secondary" href="{{ json_source_url }}" target="_blank" rel="noopener noreferrer">Fuente JSON</a>
+        </div>
+    </div>
+</article>
+{% endblock %}

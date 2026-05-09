@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Inicio | Rick and Morty Explorer{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Proyecto Flask</p>
+        <h1>Explora personajes de Rick and Morty desde un JSON real</h1>
+        <p class="lead">
+            La portada enlaza al buscador principal y resume el universo cargado desde el archivo JSON adjunto.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{{ url_for('personajes') }}">Ir al buscador</a>
+        </div>
+    </div>
+
+    <a class="hero-image-card" href="{{ url_for('personajes') }}" aria-label="Ir al listado de personajes">
+        <img src="https://rickandmortyapi.com/api/character/avatar/1.jpeg" alt="Rick Sanchez" width="300" height="300">
+    </a>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <span class="stat-number">{{ stats.total }}</span>
+        <span class="stat-label">Personajes</span>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-number">{{ stats.species }}</span>
+        <span class="stat-label">Especies</span>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-number">{{ stats.alive }}</span>
+        <span class="stat-label">Vivos</span>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-number">{{ stats.dead }}</span>
+        <span class="stat-label">Muertos</span>
+    </article>
+</section>
+
+<section>
+    <div class="section-head">
+        <h2>Personajes destacados</h2>
+        <p>Selección automática según el número de episodios.</p>
+    </div>
+
+    <div class="card-grid">
+        {% for character in destacados %}
+        <article class="character-card">
+            <img src="{{ character.image }}" alt="{{ character.name }}" width="300" height="300" loading="lazy">
+            <div class="card-body">
+                <h3>{{ character.name }}</h3>
+                <p>{{ character.species }} · {{ character.status }}</p>
+                <p>{{ character.episode_count }} episodios</p>
+                <a class="text-link" href="{{ url_for('personaje_detalle', character_id=character.id) }}">Ver detalle</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
